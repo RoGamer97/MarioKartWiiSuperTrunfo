@@ -35,11 +35,12 @@ O objetivo desses ajustes foi criar valores visualmente adequados para o jogo de
 
 O jogo utiliza o arquivo `veiculos.db`, localizado na pasta `/db`, para armazenar todas as informações dos veículos, incluindo as imagens. Para a manipulação dos dados, foi utilizado o software [DB Browser for SQLite](https://sqlitebrowser.org/), que facilitou a conversão de scripts SQL para o formato de banco de dados (`.db`).
 
+> [!NOTE]
 O arquivo `veiculos.sql`, presente na pasta `/db`, não é utilizado em tempo de execução e está incluído apenas como referência para futuras modificações na estrutura das tabelas.
 
 ## Como Rodar
 
-1. **Clone o repositório:**
+1. Clone o repositório:
    ```bash
    git clone [https://github.com/RoGamer97/MarioKartWiiSuperTrunfo](https://github.com/RoGamer97/MarioKartWiiSuperTrunfo)
 2. Abra o repositório clonado em sua IDE
