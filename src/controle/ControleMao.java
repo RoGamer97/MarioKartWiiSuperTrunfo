@@ -37,9 +37,9 @@ public class ControleMao
 	public void distribuirCartasMao(TipoJogador tipoJogador)
 	{
 		int totalCartas = controleBaralho.getTotalCartas();
+		
 		for (int i = 0; i < totalCartas; i++)
 		{	
-				
 			Carta cartaSorteada = sortearCartaBaralho(tipoJogador);
 					
 			getMaoPorTipoJogador(tipoJogador).adicionarCartaMao(cartaSorteada);
