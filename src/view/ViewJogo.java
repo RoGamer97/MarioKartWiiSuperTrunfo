@@ -916,7 +916,7 @@ public class ViewJogo extends JFrame implements IViewJogo
 		labelPontoMaisMaquina.setVisible(true);
 	}
 	
-	private void setImagemBaseadoComparacaoAtributos(ResultadoComparacao resultado, TipoAtributoCarta tipoAtrib) 
+	public void setImagemBaseadoComparacaoAtributos(ResultadoComparacao resultado, TipoAtributoCarta tipoAtrib) 
 	{
 	    String maior = "/imagens/maior.png";
 	    String menor = "/imagens/menor.png";

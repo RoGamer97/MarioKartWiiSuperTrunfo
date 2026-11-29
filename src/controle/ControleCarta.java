@@ -61,44 +61,21 @@ public class ControleCarta
 	
 	public int getTotalAtributosMaiores(TipoJogador tipoJogador)
 	{
-		int totalAtribMaiores = 0;
-		
 		Carta cartaPrincipal = getCartaEscolhidaPorTipoJogador(tipoJogador);
 		
-		TipoJogador tipoJogadorOponente = (tipoJogador == tipoJogador.HUMANO) ? TipoJogador.MAQUINA : TipoJogador.HUMANO;
+		TipoJogador tipoJogadorOponente = (tipoJogador == TipoJogador.HUMANO) ? TipoJogador.MAQUINA : TipoJogador.HUMANO;
 		
 		Carta cartaOponente = getCartaEscolhidaPorTipoJogador(tipoJogadorOponente);
 		
-		for (TipoAtributoCarta tipoAtribCarta : TipoAtributoCarta.values())
-		{
-			if (cartaPrincipal.getValorAtributoPorTipo(tipoAtribCarta) > cartaOponente.getValorAtributoPorTipo(tipoAtribCarta))
-			{
-				totalAtribMaiores++;
-			}
-		}
-		
-		return totalAtribMaiores;
+		return cartaPrincipal.getTotalAtributosMaiores(cartaOponente);
 	}
 	
 	public ResultadoComparacao getResultadoComparacaoAtrib(TipoAtributoCarta tipoAtrib)
 	{
-		float valorAtribHumano = getCartaEscolhidaPorTipoJogador(TipoJogador.HUMANO).getValorAtributoPorTipo(tipoAtrib);
-		float valorAtribMaquina = getCartaEscolhidaPorTipoJogador(TipoJogador.MAQUINA).getValorAtributoPorTipo(tipoAtrib);
+		Carta cartaHumano = getCartaEscolhidaPorTipoJogador(TipoJogador.HUMANO);
+		Carta cartaMaquina = getCartaEscolhidaPorTipoJogador(TipoJogador.MAQUINA);
 		
-		if (valorAtribHumano == valorAtribMaquina)
-		{
-			return ResultadoComparacao.EMPATE;
-		}
-		
-		return valorAtribHumano > valorAtribMaquina ? ResultadoComparacao.MAIOR : ResultadoComparacao.MENOR;
-	}
-	
-	public TipoJogador getJogadorVencedorAtributos()
-	{
-		int totalAtribMaioresHumano = getTotalAtributosMaiores(TipoJogador.HUMANO);
-		int totalAtribMaioresMaquina = getTotalAtributosMaiores(TipoJogador.MAQUINA);
-		
-		return (totalAtribMaioresHumano > totalAtribMaioresMaquina) ? TipoJogador.HUMANO : TipoJogador.MAQUINA;
+		return cartaHumano.compararAtributo(cartaMaquina, tipoAtrib);
 	}
 	
 	public byte[] getImagem(TipoJogador tipoJogador)

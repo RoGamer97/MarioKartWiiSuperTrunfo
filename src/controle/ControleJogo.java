@@ -13,8 +13,8 @@ import view.ViewJogo;
 
 public class ControleJogo 
 {
-	Jogador humano = new Jogador();
-	Jogador maquina = new Jogador();
+	private final Jogador humano = new Jogador();
+	private final Jogador maquina = new Jogador();
 	
 	private Jogo jogo = new Jogo(humano, maquina);
 	private TipoJogadorString tjString = new TipoJogadorString();
@@ -44,9 +44,7 @@ public class ControleJogo
 	public void reset()
 	{
 		removerCartasGeral();
-		jogo.resetRodadaAtual();
-		humano.resetPontos();
-		maquina.resetPontos();
+		jogo.reset();
 		viewJogo.resetElementos();
 	}
 	
@@ -88,8 +86,7 @@ public class ControleJogo
 	
 	public void proximaRodada()
 	{
-		humano.resetPontosRodada();
-		maquina.resetPontosRodada();
+		jogo.resetPontosRodada();
 		jogo.incrementarRodadaAtual();
 		viewJogo.limparElementosRodada();
 		viewJogo.setTextoBotaoNenhumaCarta();
@@ -120,16 +117,7 @@ public class ControleJogo
 		int totalAtribMaiorHumano = controleCarta.getTotalAtributosMaiores(TipoJogador.HUMANO);
 		int totalAtribMaiorMaquina = controleCarta.getTotalAtributosMaiores(TipoJogador.MAQUINA);
 		
-		Carta cartaHumano = controleCarta.getCartaEscolhidaPorTipoJogador(TipoJogador.HUMANO);
-		Carta cartaMaquina = controleCarta.getCartaEscolhidaPorTipoJogador(TipoJogador.MAQUINA);
-		
-		humano.adicionarPontosRodada(totalAtribMaiorHumano);
-		maquina.adicionarPontosRodada(totalAtribMaiorMaquina);
-		
-		if (totalAtribMaiorHumano != totalAtribMaiorMaquina)
-		{
-			getJogadorPorTipo(controleCarta.getJogadorVencedorAtributos()).adicionarPontoPartida();
-		}
+		jogo.registrarPontosRodada(totalAtribMaiorHumano, totalAtribMaiorMaquina);
 		
 		EstadoJogo estadoJogo = EstadoJogo.RODADA_FINALIZADA;
 		
@@ -191,7 +179,7 @@ public class ControleJogo
 	
 	public boolean isPartidaEmpatada()
 	{
-		return humano.getPontosPartida() == maquina.getPontosPartida();
+		return jogo.isPartidaEmpatada();
 	}
 	
 	public EstadoJogo getEstadoJogo()
@@ -249,6 +237,7 @@ public class ControleJogo
 				break;
 			case RESULTADO_PARTIDA:
 				viewJogo.voltarMenuTitulo();
+				break;
 			default:	
 		}
 	}
@@ -275,13 +264,10 @@ public class ControleJogo
 	
 	public void setImagemsComparacaoAtributos() 
 	{
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.SPEED), TipoAtributoCarta.SPEED);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.WEIGHT), TipoAtributoCarta.WEIGHT);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.ACCEL), TipoAtributoCarta.ACCEL);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.HANDLING), TipoAtributoCarta.HANDLING);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.DRIFT), TipoAtributoCarta.DRIFT);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.OFFROAD), TipoAtributoCarta.OFFROAD);
-		viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(TipoAtributoCarta.MINITURBO), TipoAtributoCarta.MINITURBO);
+		for (TipoAtributoCarta tipoAtrib : TipoAtributoCarta.values())
+		{
+			viewJogo.setImagemBaseadoComparacaoAtributos(controleCarta.getResultadoComparacaoAtrib(tipoAtrib), tipoAtrib);
+		}
 	}
 	
 	public void mostrarCoroaGanhando()

@@ -9,6 +9,8 @@ import modelo.TipoJogador;
 
 public class ControleBaralho 
 {
+    private DaoCarta daoCarta = new DaoCarta();
+    
     private Baralho baralho = new Baralho();
     private Random random = new Random();
 
@@ -33,7 +35,7 @@ public class ControleBaralho
 
     public void prepararBaralho()
     {
-    	baralho.prepararBaralho();
+    	baralho.prepararBaralho(daoCarta.getTodasCartas());
     }
 
     public Carta getCartaPorId(int id)

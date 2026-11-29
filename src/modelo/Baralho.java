@@ -8,7 +8,6 @@ import dao.DaoCarta;
 
 public class Baralho 
 {
-    private DaoCarta daoCarta = new DaoCarta();
 	private List<Carta> cartas = new ArrayList<>();
 	
 	private int totalCartas;
@@ -54,11 +53,9 @@ public class Baralho
     	Collections.shuffle(cartas);
     }
     
-    public void prepararBaralho()
+    public void prepararBaralho(List<Carta> todasCartas)
     {
-        List<Carta> cartas = daoCarta.getTodasCartas();
-
-        for (Carta carta : cartas)
+        for (Carta carta : todasCartas)
         {
             adicionarCarta(carta);
         }
