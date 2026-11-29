@@ -2,6 +2,8 @@ package view;
 
 import java.util.List;
 import modelo.Carta;
+import modelo.ResultadoComparacao;
+import modelo.TipoAtributoCarta;
 
 public interface IViewJogo 
 {
@@ -37,4 +39,5 @@ public interface IViewJogo
 	void setCoroaMaquinaIsVisible(boolean isVisible);
 	void mostrarIncrementoPontoHumano();
 	void mostrarIncrementoPontoMaquina();
+	void setImagemBaseadoComparacaoAtributos(ResultadoComparacao resultadoComparacaoAtrib, TipoAtributoCarta speed);
 }
