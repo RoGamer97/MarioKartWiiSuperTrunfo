@@ -17,7 +17,6 @@ public class ControleJogo
 	private final Jogador maquina = new Jogador();
 	
 	private Jogo jogo = new Jogo(humano, maquina);
-	private TipoJogadorString tjString = new TipoJogadorString();
 	
 	private IViewJogo viewJogo;
 	private ControleCarta controleCarta;
@@ -152,9 +151,9 @@ public class ControleJogo
 		return jogo.getRodadaAtual();
 	}
 	
-	public String getStringVencedor()
+	public TipoJogador getVencedorPartida()
 	{	
-		return tjString.getTipoJogadorString(jogo.getVencedorPartida());
+		return jogo.getVencedorPartida();
 	}
 	
 	public int getTotalRodadas()

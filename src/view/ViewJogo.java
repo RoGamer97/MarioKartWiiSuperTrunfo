@@ -681,7 +681,7 @@ public class ViewJogo extends JFrame implements IViewJogo
 	public void mostrarEsconderElementosFimPartida()
 	{
 		btnJogar.setText("Voltar ao menu principal");
-		textVencedor.setText(controleJogo.getStringVencedor() + " ganhou!");
+		textVencedor.setText(getTextoJogador(controleJogo.getVencedorPartida()) + " ganhou!");
 		
 		textFim.setVisible(true);
 		textVencedor.setVisible(true);
@@ -963,5 +963,10 @@ public class ViewJogo extends JFrame implements IViewJogo
 	        case MINITURBO:  
 	        	setImagemComparacaoMT(pathHumano, pathMaquina); 
 	    }
+	}
+	
+	private String getTextoJogador(TipoJogador tipoJogador)
+	{
+		return (tipoJogador == TipoJogador.HUMANO) ? "Você" : "Máquina";
 	}
 }
