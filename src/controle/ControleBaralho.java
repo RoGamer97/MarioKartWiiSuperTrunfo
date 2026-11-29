@@ -12,7 +12,6 @@ public class ControleBaralho
     private DaoCarta daoCarta = new DaoCarta();
     
     private Baralho baralho = new Baralho();
-    private Random random = new Random();
 
     public void removerTodasCartas()
     {

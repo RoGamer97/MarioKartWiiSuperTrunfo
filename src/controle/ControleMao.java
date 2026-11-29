@@ -4,10 +4,8 @@ import java.util.List;
 import java.util.Random;
 
 import modelo.Carta;
-import modelo.Debug;
 import modelo.Mao;
 import modelo.TipoJogador;
-import modelo.TipoJogadorString;
 
 public class ControleMao 
 {

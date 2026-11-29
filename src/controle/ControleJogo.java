@@ -7,7 +7,6 @@ import modelo.Jogo;
 import modelo.ResultadoComparacao;
 import modelo.TipoAtributoCarta;
 import modelo.TipoJogador;
-import modelo.TipoJogadorString;
 import view.IViewJogo;
 import view.ViewJogo;
 
