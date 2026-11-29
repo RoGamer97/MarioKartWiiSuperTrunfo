@@ -4,10 +4,8 @@ import java.util.List;
 import java.util.Random;
 
 import modelo.Carta;
-import modelo.Debug;
 import modelo.Mao;
 import modelo.TipoJogador;
-import modelo.TipoJogadorString;
 
 public class ControleMao 
 {
@@ -37,9 +35,9 @@ public class ControleMao
 	public void distribuirCartasMao(TipoJogador tipoJogador)
 	{
 		int totalCartas = controleBaralho.getTotalCartas();
+		
 		for (int i = 0; i < totalCartas; i++)
 		{	
-				
 			Carta cartaSorteada = sortearCartaBaralho(tipoJogador);
 					
 			getMaoPorTipoJogador(tipoJogador).adicionarCartaMao(cartaSorteada);

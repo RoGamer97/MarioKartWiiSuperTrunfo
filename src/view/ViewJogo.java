@@ -24,6 +24,8 @@ import controle.ControleJogo;
 import controle.ControleMao;
 import modelo.Debug;
 import modelo.EstadoJogo;
+import modelo.ResultadoComparacao;
+import modelo.TipoAtributoCarta;
 import modelo.TipoJogador;
 
 public class ViewJogo extends JFrame implements IViewJogo
@@ -679,7 +681,7 @@ public class ViewJogo extends JFrame implements IViewJogo
 	public void mostrarEsconderElementosFimPartida()
 	{
 		btnJogar.setText("Voltar ao menu principal");
-		textVencedor.setText(controleJogo.getStringVencedor() + " ganhou!");
+		textVencedor.setText(getTextoJogador(controleJogo.getVencedorPartida()) + " ganhou!");
 		
 		textFim.setVisible(true);
 		textVencedor.setVisible(true);
@@ -912,5 +914,59 @@ public class ViewJogo extends JFrame implements IViewJogo
 	{
 		labelPontoMaisHumano.setVisible(false);
 		labelPontoMaisMaquina.setVisible(true);
+	}
+	
+	public void setImagemBaseadoComparacaoAtributos(ResultadoComparacao resultado, TipoAtributoCarta tipoAtrib) 
+	{
+	    String maior = "/imagens/maior.png";
+	    String menor = "/imagens/menor.png";
+	    String empate = "/imagens/empate.png";
+
+	    String pathHumano = empate;
+	    String pathMaquina = empate;
+
+	    switch (resultado)
+		{
+	    	case MAIOR:
+	    		pathHumano = maior;
+	    		pathMaquina = menor;
+	    		break;
+	    	case MENOR:
+	    		pathHumano = menor;
+	    		pathMaquina = maior;
+	    		break;
+	    	default:
+	    		pathHumano = empate;
+	    		pathMaquina = empate;
+		}
+
+	    switch (tipoAtrib) 
+	    {
+	        case SPEED:    
+	        	setImagemComparacaoSpeed(pathHumano, pathMaquina); 
+	        	break;
+	        case WEIGHT:     
+	        	setImagemComparacaoWeight(pathHumano, pathMaquina); 
+	        	break;
+	        case ACCEL:      
+	        	setImagemComparacaoAccel(pathHumano, pathMaquina); 
+	        	break;
+	        case HANDLING:   
+	        	setImagemComparacaoHandling(pathHumano, pathMaquina); 
+	        	break;
+	        case DRIFT:      
+	        	setImagemComparacaoDrift(pathHumano, pathMaquina); 
+	        	break;
+	        case OFFROAD:    
+	        	setImagemComparacaoOffroad(pathHumano, pathMaquina); 
+	        	break;
+	        case MINITURBO:  
+	        	setImagemComparacaoMT(pathHumano, pathMaquina); 
+	    }
+	}
+	
+	private String getTextoJogador(TipoJogador tipoJogador)
+	{
+		return (tipoJogador == TipoJogador.HUMANO) ? "Você" : "Máquina";
 	}
 }

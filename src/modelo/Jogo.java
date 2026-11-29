@@ -11,7 +11,8 @@ public class Jogo
 	private int totalRodadas;
 	private boolean isRodadaDesempate = false;
 	
-	private EstadoJogo estadoJogo;
+	private EstadoJogo estadoJogo = EstadoJogo.CARTA_NAO_ESCOLHIDA;
+	
 	
 	public Jogo(Jogador humano, Jogador maquina)
 	{
@@ -77,6 +78,40 @@ public class Jogo
 	public void setIsRodadaDesempate(boolean isDesempate)
 	{
 		isRodadaDesempate = isDesempate;
+	}
+	
+	public void reset()
+	{
+		resetRodadaAtual();
+		estadoJogo = EstadoJogo.CARTA_NAO_ESCOLHIDA;
+		humano.resetPontos();
+		maquina.resetPontos();
+	}
+	
+	public void resetPontosRodada()
+	{
+		humano.resetPontosRodada();
+		maquina.resetPontosRodada();
+	}
+	
+	public void registrarPontosRodada(int totalAtribMaiorHumano, int totalAtribMaiorMaquina)
+	{
+		humano.adicionarPontosRodada(totalAtribMaiorHumano);
+		maquina.adicionarPontosRodada(totalAtribMaiorMaquina);
+		
+		if (totalAtribMaiorHumano > totalAtribMaiorMaquina)
+		{
+			humano.adicionarPontoPartida();
+		}
+		else if (totalAtribMaiorHumano < totalAtribMaiorMaquina)
+		{
+			maquina.adicionarPontoPartida();
+		}
+	}
+	
+	public boolean isPartidaEmpatada()
+	{
+		return humano.getPontosPartida() == maquina.getPontosPartida();
 	}
 }
 

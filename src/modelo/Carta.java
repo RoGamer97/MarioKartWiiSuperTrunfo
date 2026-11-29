@@ -38,11 +38,6 @@ public class Carta
     	return id;
     }
     
-	public void setNome(String nome)
-	{
-		this.nome = nome;
-	}
-	
 	public String getNome()
 	{
 		return nome;
@@ -123,4 +118,32 @@ public class Carta
     {
         this.imagem = imagem;
     }
+    
+	public ResultadoComparacao compararAtributo(Carta outraCarta, TipoAtributoCarta tipoAtribCarta)
+	{
+		float valorAtributo = getValorAtributoPorTipo(tipoAtribCarta);
+		float valorAtributoOutraCarta = outraCarta.getValorAtributoPorTipo(tipoAtribCarta);
+		
+		if (valorAtributo == valorAtributoOutraCarta)
+		{
+			return ResultadoComparacao.EMPATE;
+		}
+		
+		return valorAtributo > valorAtributoOutraCarta ? ResultadoComparacao.MAIOR : ResultadoComparacao.MENOR;
+	}
+	
+	public int getTotalAtributosMaiores(Carta outraCarta)
+	{
+		int totalAtribMaiores = 0;
+		
+		for (TipoAtributoCarta tipoAtribCarta : TipoAtributoCarta.values())
+		{
+			if (compararAtributo(outraCarta, tipoAtribCarta) == ResultadoComparacao.MAIOR)
+			{
+				totalAtribMaiores++;
+			}
+		}
+		
+		return totalAtribMaiores;
+	}
 }
